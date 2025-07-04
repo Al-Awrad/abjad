@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حاسبة الأبجد - Abjad Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #4cc9f0;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            padding: 15px 20px;
+            border: 2px solid rgba(76, 201, 240, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #e0e0e0;
+            font-size: 1.2em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #4cc9f0;
+            box-shadow: 0 0 15px rgba(76, 201, 240, 0.4);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #4cc9f0;
+        }
+
+        label {
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+
+        button {
+            background: linear-gradient(135deg, #4cc9f0, #7209b7);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.4);
+        }
+
+        .results-section {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 120px;
+        }
+
+        .breakdown {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #f8f9fa;
+        }
+
+        .total {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #4cc9f0;
+            margin-bottom: 10px;
+        }
+
+        .small-gematria {
+            font-size: 1.3em;
+            color: #7209b7;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 1.2em;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .abjad-table {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .table-title {
+            text-align: center;
+            color: #4cc9f0;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .table-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .table-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .table-row.highlighted {
+            background: rgba(76, 201, 240, 0.2);
+            border-color: #4cc9f0;
+            box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
+        }
+
+        .letter {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #f8f9fa;
+        }
+
+        .value {
+            font-size: 1.1em;
+            color: #4cc9f0;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .table-container {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+        }
+
+        .scrollbar-style {
+            scrollbar-width: thin;
+            scrollbar-color: #4cc9f0 rgba(255, 255, 255, 0.1);
+        }
+
+        .scrollbar-style::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollbar-style::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .scrollbar-style::-webkit-scrollbar-thumb {
+            background: #4cc9f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>حاسبة الأبجد الكبير</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <input type="text" id="wordInput" placeholder="أدخل الكلمة هنا...">
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="smallGematria">
+                    <label for="smallGematria">حساب الجُمّل الصغير</label>
+                </div>
+                
+                <button onclick="calculateAbjad()">احسب</button>
+            </div>
+        </div>
+
+        <div class="results-section" id="results">
+            <div class="breakdown">أدخل كلمة لحساب قيمتها الأبجدية</div>
+        </div>
+
+        <div class="abjad-table">
+            <div class="table-title">جدول الأبجد الكبير</div>
+            <div class="table-container scrollbar-style" id="abjadTable">
+                <!-- Table will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const abjadValues = {
+            'ا': 1, 'ب': 2, 'ج': 3, 'د': 4, 'ه': 5, 'و': 6, 'ز': 7, 'ح': 8, 'ط': 9, 'ي': 10,
+            'ك': 20, 'ل': 30, 'م': 40, 'ن': 50, 'س': 60, 'ع': 70, 'ف': 80, 'ص': 90,
+            'ق': 100, 'ر': 200, 'ش': 300, 'ت': 400, 'ث': 500, 'خ': 600, 'ذ': 700, 'ض': 800, 'ظ': 900, 'غ': 1000
+        };
+
+        function initializeTable() {
+            const tableContainer = document.getElementById('abjadTable');
+            tableContainer.innerHTML = '';
+            
+            for (const [letter, value] of Object.entries(abjadValues)) {
+                const row = document.createElement('div');
+                row.className = 'table-row';
+                row.id = `row-${letter}`;
+                row.innerHTML = `
+                    <span class="letter">${letter}</span>
+                    <span class="value">${value}</span>
+                `;
+                tableContainer.appendChild(row);
+            }
+        }
+
+        function highlightLetters(letters) {
+            // Clear all highlights
+            document.querySelectorAll('.table-row').forEach(row => {
+                row.classList.remove('highlighted');
+            });
+            
+            // Highlight used letters
+            letters.forEach(letter => {
+                const row = document.getElementById(`row-${letter}`);
+                if (row) {
+                    row.classList.add('highlighted');
+                }
+            });
+        }
+
+        function calculateSmallGematria(total) {
+            while (total > 9) {
+                total = total.toString().split('').reduce((sum, digit) => sum + parseInt(digit), 0);
+            }
+            return total === 0 ? 9 : total;
+        }
+
+        function normalizeAlif(char) {
+            // Normalize all alif variations to basic alif
+            const alifVariations = ['أ', 'إ', 'آ', 'ء'];
+            return alifVariations.includes(char) ? 'ا' : char;
+        }
+
+        function calculateAbjad() {
+            const input = document.getElementById('wordInput').value.trim();
+            const resultsDiv = document.getElementById('results');
+            const includeSmallGematria = document.getElementById('smallGematria').checked;
+            
+            if (!input) {
+                resultsDiv.innerHTML = '<div class="error">يرجى إدخال كلمة</div>';
+                highlightLetters([]);
+                return;
+            }
+
+            let total = 0;
+            let breakdown = [];
+            let usedLetters = new Set();
+            let hasValidLetters = false;
+
+            // Remove diacritics but keep shadda for special processing
+            const cleanWord = input.replace(/[ًٌٍَُِّْ]/g, (match) => {
+                return match === 'ّ' ? match : '';
+            });
+
+            for (let i = 0; i < cleanWord.length; i++) {
+                const char = cleanWord[i];
+                
+                // Check for shadda (doubled letter)
+                if (char === 'ّ' && i > 0) {
+                    const prevChar = normalizeAlif(cleanWord[i - 1]);
+                    if (abjadValues[prevChar]) {
+                        const value = abjadValues[prevChar];
+                        total += value;
+                        breakdown.push(`${cleanWord[i - 1]} (مشدد) = ${value}`);
+                        usedLetters.add(prevChar);
+                        hasValidLetters = true;
+                    }
+                } else {
+                    const normalizedChar = normalizeAlif(char);
+                    if (abjadValues[normalizedChar]) {
+                        const value = abjadValues[normalizedChar];
+                        total += value;
+                        breakdown.push(`${char} = ${value}`);
+                        usedLetters.add(normalizedChar);
+                        hasValidLetters = true;
+                    }
+                }
+            }
+
+            if (!hasValidLetters) {
+                resultsDiv.innerHTML = '<div class="error">لم يتم العثور على حروف لها قيمة</div>';
+                highlightLetters([]);
+                return;
+            }
+
+            // Highlight used letters in the table
+            highlightLetters(Array.from(usedLetters));
+
+            // Build results HTML
+            let resultHTML = `
+                <div class="breakdown">
+                    ${breakdown.join(' + ')}
+                </div>
+                <div class="total">
+                    الأبجد الكبير: ${total}
+                </div>
+            `;
+
+            if (includeSmallGematria) {
+                const smallValue = calculateSmallGematria(total);
+                resultHTML += `
+                    <div class="small-gematria">
+                        الجُمّل الصغير: ${smallValue}
+                    </div>
+                `;
+            }
+
+            resultsDiv.innerHTML = resultHTML;
+        }
+
+        // Initialize the table when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeTable();
+            
+            // Add enter key support
+            document.getElementById('wordInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    calculateAbjad();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
