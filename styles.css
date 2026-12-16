@@ -280,8 +280,8 @@ svg {
 }
 .value {
   font:
-    16px/1.45 Georgia,
-    serif;
+    16px/1.45 Noto,
+    sans-serif;
   color: #795626;
   font-variant-numeric: lining-nums tabular-nums;
 }
