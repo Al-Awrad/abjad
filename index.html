@@ -4,260 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>حاسبة الأبجد - Abjad Calculator</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e, #16213e);
-            color: #e0e0e0;
-            min-height: 100vh;
-            padding: 20px;
-            direction: rtl;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        h1 {
-            text-align: center;
-            color: #4cc9f0;
-            font-size: 2.5em;
-            margin-bottom: 30px;
-            text-shadow: 0 0 20px rgba(76, 201, 240, 0.3);
-        }
-
-        .input-section {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .input-group {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        input[type="text"] {
-            padding: 15px 20px;
-            border: 2px solid rgba(76, 201, 240, 0.3);
-            border-radius: 10px;
-            background: rgba(255, 255, 255, 0.1);
-            color: #e0e0e0;
-            font-size: 1.2em;
-            font-family: inherit;
-            transition: all 0.3s ease;
-        }
-
-        input[type="text"]:focus {
-            outline: none;
-            border-color: #4cc9f0;
-            box-shadow: 0 0 15px rgba(76, 201, 240, 0.4);
-        }
-
-        .checkbox-group {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
-
-        input[type="checkbox"] {
-            width: 20px;
-            height: 20px;
-            accent-color: #4cc9f0;
-        }
-
-        label {
-            font-size: 1.1em;
-            cursor: pointer;
-        }
-
-        button {
-            background: linear-gradient(135deg, #4cc9f0, #7209b7);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            border-radius: 10px;
-            font-size: 1.3em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 100%;
-            font-family: inherit;
-        }
-
-        button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(76, 201, 240, 0.4);
-        }
-
-        .results-section {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 30px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            min-height: 120px;
-        }
-
-        .breakdown {
-            font-size: 1.2em;
-            line-height: 1.6;
-            margin-bottom: 15px;
-            color: #f8f9fa;
-        }
-
-        .total {
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #4cc9f0;
-            margin-bottom: 10px;
-        }
-
-        .small-gematria {
-            font-size: 1.3em;
-            color: #7209b7;
-            font-weight: bold;
-        }
-
-        .error {
-            color: #ff6b6b;
-            font-size: 1.2em;
-            text-align: center;
-            font-weight: bold;
-        }
-
-        .abjad-table {
-            background: rgba(255, 255, 255, 0.08);
-            border-radius: 15px;
-            padding: 20px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .table-title {
-            text-align: center;
-            color: #4cc9f0;
-            font-size: 1.3em;
-            margin-bottom: 15px;
-            font-weight: bold;
-        }
-
-        .table-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-            gap: 8px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-
-        .table-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 8px 12px;
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            border: 1px solid transparent;
-        }
-
-        .table-row.highlighted {
-            background: rgba(76, 201, 240, 0.2);
-            border-color: #4cc9f0;
-            box-shadow: 0 0 10px rgba(76, 201, 240, 0.3);
-        }
-
-        .letter {
-            font-size: 1.3em;
-            font-weight: bold;
-            color: #f8f9fa;
-        }
-
-        .value {
-            font-size: 1.1em;
-            color: #4cc9f0;
-            font-weight: bold;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            .table-container {
-                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-            }
-        }
-
-        .scrollbar-style {
-            scrollbar-width: thin;
-            scrollbar-color: #4cc9f0 rgba(255, 255, 255, 0.1);
-        }
-
-        .scrollbar-style::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .scrollbar-style::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-        }
-
-        .scrollbar-style::-webkit-scrollbar-thumb {
-            background: #4cc9f0;
-            border-radius: 10px;
-        }
-    </style>
+    <link rel="icon" href="assets/seal.svg">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
+    <header>
+        <div class="crest"><img src="assets/seal.svg" width="84" height="84" alt=""></div>
         <h1>حاسبة الأبجد الكبير</h1>
-        
-        <div class="input-section">
-            <div class="input-group">
-                <input type="text" id="wordInput" placeholder="أدخل الكلمة هنا...">
-                
-                <div class="checkbox-group">
-                    <input type="checkbox" id="smallGematria">
-                    <label for="smallGematria">حساب الجُمّل الصغير</label>
-                </div>
-                
-                <button onclick="calculateAbjad()">احسب</button>
+    </header>
+    <main>
+        <section class="calculator" aria-label="الحاسبة">
+            <label for="wordInput">الكلمة أو العبارة</label>
+            <input type="text" id="wordInput" placeholder="أدخل الكلمة هنا...">
+            <label class="option">
+                <input type="checkbox" id="smallGematria">
+                حساب الجُمّل الصغير
+            </label>
+            <button onclick="calculateAbjad()">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1"/></svg>
+                احسب
+            </button>
+            <h2>النتيجة</h2>
+            <div id="results" role="status" aria-live="polite">
+                <div class="breakdown">أدخل كلمة لحساب قيمتها الأبجدية</div>
             </div>
-        </div>
-
-        <div class="results-section" id="results">
-            <div class="breakdown">أدخل كلمة لحساب قيمتها الأبجدية</div>
-        </div>
-
-        <div class="abjad-table">
-            <div class="table-title">جدول الأبجد الكبير</div>
-            <div class="table-container scrollbar-style" id="abjadTable">
-                <!-- Table will be populated by JavaScript -->
-            </div>
-        </div>
-    </div>
+        </section>
+        <section class="reference" aria-labelledby="tableTitle">
+            <h2 id="tableTitle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18m6-18v18M3 9h18M3 15h18"/></svg>
+                جدول الأبجد الكبير
+            </h2>
+            <div id="abjadTable"></div>
+        </section>
+    </main>
 
     <script>
         const abjadValues = {
